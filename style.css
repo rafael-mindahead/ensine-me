@@ -1,0 +1,251 @@
+/* ================================================
+   IMPORTAÇÃO DE FONTES & RESET GLOBAL
+================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000;
+  font-family: "Inter", sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Efeito de brilho roxo no fundo */
+body::before {
+  content: "";
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================================================
+   CONTAINER PRINCIPAL
+================================================ */
+main {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 40px;
+  width: 100%;
+  max-width: 650px; /* Um pouco mais largo para caber a lista e os botões de boa */
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.05);
+  z-index: 1;
+  position: relative;
+}
+
+h1, h2 {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: capitalize;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -0.03em;
+  margin-bottom: 30px;
+}
+
+/* ================================================
+   FORMULÁRIO E INPUTS
+================================================ */
+#form-registrer {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 6px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* Tira a margem do primeiro label */
+label:first-child {
+  margin-top: 0;
+}
+
+input[type="text"],
+input[type="date"] {
+  background: #111;
+  border: 1px solid #222;
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Truque para deixar o calendário visível no fundo escuro */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+  background: #151515;
+}
+
+/* ================================================
+   BOTÃO DE SALVAR
+================================================ */
+button[type="submit"] {
+  background: #a855f7;
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 24px;
+  transition: background 0.25s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: #9333ea;
+  transform: translateY(-2px);
+}
+
+/* ================================================
+   LISTA DE USUÁRIOS (Onde a mágica acontece)
+================================================ */
+#user-list {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+}
+
+#user-list h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+#ul-user {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Estilo individual de cada linha gerada pelo JS */
+#ul-user li {
+  background: #151515; /* Fundo diferente do form para destacar */
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between; /* Empurra info pra esquerda e botões pra direita */
+  align-items: center; /* Centraliza verticalmente */
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+#ul-user li:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  transform: translateX(4px); /* Animação leve ao passar o mouse */
+}
+
+/* Texto de informação do usuário */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+.user-info strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* ================================================
+   BOTÕES DE EDITAR E DELETAR
+================================================ */
+.user-actions {
+  display: flex;
+  gap: 10px; /* Espaço entre o botão de editar e deletar */
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+/* Estilo Botão Editar (Roxo) */
+.btn-edit {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.btn-edit:hover {
+  background: #a855f7;
+  color: #fff;
+}
+
+/* Estilo Botão Deletar (Vermelho) */
+.btn-delete {
+  background: rgba(255, 95, 87, 0.1);
+  color: #ff5f57;
+  border-color: rgba(255, 95, 87, 0.2);
+}
+
+.btn-delete:hover {
+  background: #ff5f57;
+  color: #fff;
+}
+
+/* ================================================
+   RESPONSIVIDADE (Telas menores)
+================================================ */
+@media (max-width: 500px) {
+  /* Em telas de celular, empilha os botões embaixo do nome para não quebrar o layout */
+  #ul-user li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .user-actions {
+    width: 100%;
+    justify-content: flex-end; /* Joga os botões para a direita */
+  }
+}

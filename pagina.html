@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Crud em Js</title>
+    </head>
+    <body>
+        <main>
+            <div>
+                <h1>registrer</h1>
+            </div>
+                <div>
+                    <form action="" id="form-registrer">
+                        <label for="name">Your name</label>
+                        <input type="text" name="name" id="regName">
+
+                        <label for="momName">Mom's name</label>
+                        <input type="text" name="momName" id="regMom">
+
+                        <label for="fatherName">Father's name</label>
+                        <input type="text" name="fatherName" id="regFather">
+
+                        <label for="data">Birth year</label>
+                        <input type="date" name="data" id="dataSave">
+
+                        <input type = "hidden" id="editId">
+                        
+                        <button type="submit">Save</button>
+                    </form>
+                    <div id="sucess" style="color: green; margin-top: 10;"></div>
+                    <div id="user-list">
+                        <h2>users</h2>
+                        <ul id="ul-user"></ul>
+                    </div>
+                </div>
+            </main>
+        <script src="conexao.js"></script>
+    </body>
+</html>
